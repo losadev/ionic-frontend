@@ -1,0 +1,13 @@
+<ion-content [fullscreen]="true">
+  <div class="parent">
+    @if(status() == 'loaded') {
+      <app-header></app-header>
+      <app-site-title></app-site-title>
+      <app-visit></app-visit>
+    }
+    @if(status() == 'error') {
+      <app-error [message]="errorMessage()"></app-error>
+    }
+  </div>
+</ion-content>
+

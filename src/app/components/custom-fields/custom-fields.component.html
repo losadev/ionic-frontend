@@ -1,0 +1,42 @@
+@for (cf of customFields; track cf.id) {
+
+@let cf_name = 'cf_' + cf.id;
+
+@if(cf.field_type == 'select') {
+<ion-item>
+  <ion-select
+    placeholder="Selecciona una opción"
+    labelPlacement="stacked"
+    [label]="cf.name"
+    [formControlName]="cf_name">
+    @for (option of cf.options; track option.id) {
+    <ion-select-option [value]="option.id">{{ option.name }}</ion-select-option>
+    }
+  </ion-select>
+</ion-item>
+}
+
+@else if(cf.field_type == 'textarea') {
+<ion-item>
+  <ion-textarea
+    [label]="cf.name"
+    labelPlacement="stacked"
+    [formControlName]="cf_name"
+  >
+  </ion-textarea>
+</ion-item>
+
+}
+
+@else {
+<ion-item>
+  <ion-input
+    [label]="cf.name"
+    labelPlacement="stacked"
+    [formControlName]="cf_name"
+    [type]="cf.field_type">
+  </ion-input>
+</ion-item>
+}
+
+}

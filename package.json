@@ -1,0 +1,50 @@
+{
+  "name": "frontend",
+  "version": "0.0.1",
+  "author": "Ionic Framework",
+  "homepage": "https://ionicframework.com/",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "lint": "ng lint"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/animations": "18.2.14",
+    "@angular/common": "18.2.14",
+    "@angular/compiler": "18.2.14",
+    "@angular/core": "18.2.14",
+    "@angular/forms": "18.2.14",
+    "@angular/localize": "^18.2.14",
+    "@angular/platform-browser": "18.2.14",
+    "@angular/platform-browser-dynamic": "18.2.14",
+    "@angular/router": "18.2.14",
+    "@ionic/angular": "^8.8.21",
+    "angularx-qrcode": "^18.0.2",
+    "ionicons": "^8.1.0",
+    "ngx-cookie-service": "^18.0.0",
+    "rxjs": "~7.8.1",
+    "signature_pad": "^5.1.7",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.14.10"
+  },
+  "devDependencies": {
+    "@angular/build": "18.2.21",
+    "@angular/cli": "18.2.21",
+    "@angular/compiler-cli": "18.2.14",
+    "@angular/language-service": "22.2.3",
+    "@ionic/angular-toolkit": "12.1.1",
+    "@types/jest": "^30.0.0",
+    "@types/signature_pad": "^2.3.6",
+    "angular-eslint": "22.6.0",
+    "eslint": "^10.10.0",
+    "jsdom": "^30.1.0",
+    "typescript": "~5.5.4",
+    "typescript-eslint": "^8.61.0",
+    "vitest": "~5.0.5"
+  },
+  "description": "An Ionic project"
+}

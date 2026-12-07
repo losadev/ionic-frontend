@@ -1,0 +1,248 @@
+  <ion-grid class="ion-no-padding ion-margin">
+
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="12" size-md="6" size-lg="4">
+
+        <div class="form-container">
+          <form [formGroup]="formGroup" (ngSubmit)="nextStep()">
+
+            @if(stepService.currentStep() == 1) {
+            <div formGroupName="step1">
+
+              <div class="title-header">
+                <ion-text class="ion-no-padding title">
+                  Registra tus datos
+                </ion-text>
+                <ion-text color="medium" class="step-description">
+                  Completa tus datos para iniciar el registro de acceso.
+                </ion-text>
+              </div>
+
+              <ion-list>
+
+                <ion-item>
+                  <ion-input
+                    label="Nombre"
+                    label-placement="stacked"
+                    type="text"
+                    formControlName="username"
+                    >
+                  </ion-input>
+                </ion-item>
+
+                <ion-item>
+                  <ion-input
+                    label="Apellidos"
+                    label-placement="stacked"
+                    type="text"
+                    formControlName="surname"
+                  >
+                  </ion-input>
+                </ion-item>
+
+                <ion-item>
+                  <ion-input
+                    label="Matrícula"
+                    label-placement="stacked"
+                    type="text"
+                    formControlName="license_plate">
+                  </ion-input>
+                </ion-item>
+
+                <ion-item>
+                  <ion-select placeholder="Selecciona una opción"
+                    (change)="onReasonChange($event)"
+                    labelPlacement="stacked" label="Motivo"
+                    formControlName="reason">
+                    <ion-select-option
+                      value="Veterinario">Veterinario</ion-select-option>
+                    <ion-select-option
+                      value="Penso">Penso</ion-select-option>
+                    <ion-select-option
+                      value="Recollida cadaveres">Recollida
+                      cadáveres</ion-select-option>
+                    <ion-select-option
+                      value="Outros">Outros</ion-select-option>
+                  </ion-select>
+                </ion-item>
+
+                @if(reason?.value == 'outros') {
+                <ion-item>
+                  <ion-input
+                    label="Indica el motivo"
+                    label-placement="stacked"
+                    type="text"
+                    formControlName="other_reason">
+                  </ion-input>
+                </ion-item>
+                }
+
+                <ion-item>
+                  <ion-input
+                    label="Empresa (opcional)"
+                    label-placement="stacked"
+                    type="text"
+                    formControlName="company">
+                  </ion-input>
+                </ion-item>
+
+                @if(customFields) {
+                <app-custom-fields
+                  [customFields]="customFields"></app-custom-fields>
+                }
+              </ion-list>
+
+              <ion-button class="next-step-btn" [disabled]="!step1?.valid" expand="block"
+                type="button" color="secondary"
+                (click)="nextStep()">
+                Siguiente
+              </ion-button>
+            </div>
+            }
+
+            @if(stepService.currentStep() == 2) {
+            <div formGroupName="step2">
+
+              <div class="title-header">
+                <ion-text class="ion-no-padding title">
+                  Revisa los datos y firma
+                </ion-text>
+  
+                <ion-text color="medium" class="step-description">
+                  Indica tus datos para esta visita. No necesitas tener DNI/NIE
+                  para continuar.
+                </ion-text>
+              </div>
+
+              <div class="summary-card">
+
+                <div class="col-1">
+                  <div class="summary-field">
+                    <ion-label>Nombre completo</ion-label>
+                    <ion-text>
+                      {{username?.value}} {{surname?.value}}
+                    </ion-text>
+                  </div>
+
+                  <div class="summary-field">
+                    <ion-label>Matrícula</ion-label>
+                    <ion-text>
+                      {{license_plate?.value || ' sin'}}
+                    </ion-text>
+                  </div>
+
+                  <div class="summary-field">
+                    <ion-label>Motivo</ion-label>
+                    <ion-text>
+                      @if(reason?.value == 'outros') {
+                      {{other_reason?.value}}
+                      }@else {
+                      {{reason?.value}}
+                      }
+                    </ion-text>
+                  </div>
+
+                  <div class="summary-field">
+                    <ion-label>Empresa</ion-label>
+                    <ion-text>
+                      @if(!company) {
+                      No indicado.
+                      }@else {
+                      {{company.value}}
+                      }
+                    </ion-text>
+                  </div>
+                </div>
+
+                <div class="col-2">
+
+                  @for(cf of customFields; track cf.id) {
+                    @let cf_name = 'cf_' + cf.id;
+                    @let cf_value = step1?.get(cf_name)?.value;
+
+                    <div class="summary-field">
+
+                    <ion-label>{{cf.name}}</ion-label>
+                    <ion-text>
+                      @if(cf.field_type == 'select' && cf.options) {
+                        {{getCfSelect(cf.options, cf_value)}}
+                      }@else {
+                        {{cf_value}}
+                      }
+                    </ion-text>
+
+                  </div>
+                  }
+
+                </div>
+              </div>
+
+              <ion-button
+                expand="block"
+                fill="outline"
+                color="secondary"
+                class="edit-button"
+                (click)="previousStep()">
+                Modificar datos de la visita
+              </ion-button>
+
+              <div class="cb-container">
+                <div>
+                  <ion-checkbox color="secondary" formControlName="checkedData" labelPlacement="end"
+                    class="custom-checkbox">
+                    Confirmo que los datos y la declaración de contacto previo
+                    corresponde a esta visita.
+                  </ion-checkbox>
+                  @if(checkedData?.invalid) {
+                  <ion-text class="small-text" color="danger">Debes aceptar la
+                    confirmación de los datos introducidos.</ion-text>
+                  }
+                </div>
+                <div class="rgpd">
+                  <ion-checkbox color="secondary" formControlName="rgpd" labelPlacement="end"
+                    class="custom-checkbox">
+                    He leído y acepto la política de privacidad y el tratamiento
+                    de
+                    mis
+                    datos personales para la gestión y registro de esta visita.
+                  </ion-checkbox>
+                  @if(rgpd?.invalid ) {
+                  <ion-text class="small-text" color="danger">Debes aceptar la
+                    política de privacidad para continuar.</ion-text>
+                  }
+                </div>
+              </div>
+
+              <div class="signature-section">
+                <div class="signature">
+                  <ion-text color="medium" style="font-size: 12px;">Firma de la
+                    persona que accede</ion-text>
+                  <canvas #canvas></canvas>
+                  <div>
+                    <ion-button id="clear_pad" size="small" color="light"
+                      type="button"
+                      (click)="clear()">Borrar firma</ion-button>
+                  </div>
+                  @if(!hasSignature() && signaturePadError) {
+                  <ion-text id="signature-error" class="small-text"
+                    color="danger">{{signaturePadError}}</ion-text>
+                  }
+                </div>
+              </div>
+
+              <ion-button class="submit-btn" expand="block" type="button"
+                [disabled]="!step2?.valid || !hasSignature()"
+                color="secondary"
+                (click)="onSubmit()">
+                Registrar visita
+              </ion-button>
+            </div>
+            }
+
+          </form>
+        </div>
+
+      </ion-col>
+    </ion-row>
+
+  </ion-grid>

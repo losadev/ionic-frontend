@@ -1,0 +1,21 @@
+<ion-content [fullscreen]="true">
+  <app-header></app-header>
+  <ion-grid class="ion-no-padding ion-margin">
+
+    <ion-row class="ion-justify-content-center ion-align-items-center">
+
+      <ion-col size="12" size-md="6" size-lg="4">
+        <div class="container">
+          <div id="icon-container">
+            <ion-icon id="icon-check" name="checkmark-outline" size="large"></ion-icon>
+          </div>
+          <ion-text class="title">Visita registrada correctamente</ion-text>
+          <ion-text class="small-text">Gracias, {{visitor?.username}}</ion-text>
+          <ion-text class="small-text" color="medium">{{visitDate}}</ion-text>
+          <ion-text class="small-text">Volvemos al inicio en {{count()}} segundos.!</ion-text>
+        </div>
+      </ion-col>
+    </ion-row>
+  
+  </ion-grid>
+</ion-content>

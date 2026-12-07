@@ -1,0 +1,28 @@
+#icon-check {
+    color: green;
+    font-size: 128px;
+    font-weight: bold;
+}
+
+.container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2em;
+    text-align: center;    
+}
+
+#icon-container {
+    justify-content: center;
+}
+
+.small-text {
+    font-size: 12px;
+}
+
+.title {
+  font-weight: bold;
+  font-size: larger;
+}
